@@ -51,14 +51,25 @@ pip install -r requirements.txt
 
 ### Run tests
 ```bash
-pytest --tb=short
+pytest -v --tb=short
 ```
 Rule: *If a test fails, the build is not certified. No evidence, no done.*
 
-### Run the engine locally
+### Configure & run the engine locally
 ```bash
+# Optional environment variables
+export OLLAMA_HOST="http://localhost:11434"
+export OLLAMA_MODEL="llama3.2:3b"
+export SOVEREIGN_DB_PATH="data/sovereign_workflows.db"
+export SOVEREIGN_API_KEY="your-operator-api-key"       # enforces X-API-Key on workflow endpoints
+export DISPATCH_WEBHOOK_URL="https://your-crm/hook"    # optional outbound webhook on approval
+export DISPATCH_WEBHOOK_SECRET="your-hmac-secret"      # optional HMAC-SHA256 webhook signature
+
 uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
+- **API Docs:** `http://localhost:8000/docs`
+- **HITL Operator Dashboard:** `http://localhost:8000/dashboard`
+- **Live Health Telemetry:** `http://localhost:8000/health` (reports real Ollama reachability, SQLite status/counts, auth mode, and webhook config)
 
 ### Run with Docker
 ```bash
