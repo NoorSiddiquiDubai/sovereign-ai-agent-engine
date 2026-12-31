@@ -11,3 +11,8 @@ build/
 venv/
 .pytest_cache/
 .mypy_cache/
+data/
+*.db
+*.db-wal
+*.db-shm
+
